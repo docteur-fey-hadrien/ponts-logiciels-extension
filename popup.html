@@ -1,0 +1,459 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ponts Logiciels — Hub</title>
+    <style>
+        :root {
+            --bg-main: #0b1120;
+            --bg-card: #151f38;
+            --bg-card-hover: #1d2b4d;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.09);
+            --primary: #0284c7;
+            --accent: #6366f1;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 14px;
+            width: 390px;
+            background: var(--bg-main);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 13px;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #0284c7, #4f46e5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+        }
+        .title-group h1 {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 700;
+        }
+        .title-group span {
+            font-size: 11px;
+            color: #10b981;
+            font-weight: 600;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .stat-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px 10px;
+            text-align: center;
+        }
+        .stat-val {
+            font-size: 18px;
+            font-weight: 800;
+            display: block;
+        }
+        .stat-lbl {
+            font-size: 10.5px;
+            color: var(--text-muted);
+            margin-top: 2px;
+            display: block;
+        }
+        .actions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .btn {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 9px 12px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            background: var(--bg-card);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+        }
+        .btn:hover {
+            background: var(--bg-card-hover);
+            transform: translateY(-1px);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #0284c7, #2563eb);
+            border: none;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+        }
+        .btn-prep {
+            background: linear-gradient(135deg, #d97706, #ea580c);
+            border: none;
+        }
+        .btn-concert {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border: none;
+        }
+        .btn-reunion {
+            background: linear-gradient(135deg, #0d9488, #0284c7);
+            border: none;
+        }
+        .btn-full {
+            grid-column: span 2;
+        }
+        .widget-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 9px 11px;
+            margin-bottom: 10px;
+        }
+        .widget-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 7px;
+            gap: 6px;
+        }
+        .widget-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        .status-pill {
+            font-size: 10.5px;
+            font-weight: 600;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: rgba(148, 163, 184, 0.16);
+            color: #cbd5e1;
+            white-space: nowrap;
+        }
+        .widget-btn-row {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .mini-btn {
+            flex: 1;
+            min-width: 90px;
+            padding: 6px 8px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.12s ease;
+        }
+        .mini-btn:hover {
+            background: var(--bg-card-hover);
+            border-color: rgba(255, 255, 255, 0.22);
+        }
+        .mini-btn.active {
+            border-color: #38bdf8;
+            background: rgba(2, 132, 199, 0.28);
+        }
+        .patient-bar {
+            background: var(--bg-card);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+        }
+        .patient-bar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .patient-name {
+            font-weight: 700;
+            font-size: 13.5px;
+            color: #38bdf8;
+        }
+        .patient-source {
+            font-size: 10.5px;
+            background: rgba(56, 189, 248, 0.15);
+            color: #7dd3fc;
+            padding: 2px 7px;
+            border-radius: 10px;
+        }
+        .jump-btns {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        .jump-btn {
+            flex: 1;
+            min-width: 62px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            border-radius: 7px;
+            padding: 5px 6px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+        }
+        .jump-btn:hover {
+            background: rgba(56, 189, 248, 0.2);
+            border-color: #38bdf8;
+        }
+        .modules-section {
+            border-top: 1px solid var(--border);
+            padding-top: 10px;
+        }
+        .modules-toggle-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 2px;
+        }
+        .modules-list {
+            display: none;
+            max-height: 210px;
+            overflow-y: auto;
+            margin-top: 8px;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .modules-list.open {
+            display: flex;
+        }
+        .mod-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-card);
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 11.5px;
+        }
+        .mod-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+        .mod-name { font-weight: 600; color: var(--text-main); }
+        .mod-ver { font-size: 10px; color: var(--text-muted); }
+        .toast-msg {
+            display: none;
+            margin-top: 8px;
+            padding: 7px 10px;
+            border-radius: 8px;
+            background: rgba(16, 185, 129, 0.18);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            color: #34d399;
+            font-size: 11.5px;
+            font-weight: 600;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="brand">
+            <div class="logo">⚡</div>
+            <div class="title-group">
+                <h1>Ponts Logiciels v4.5.0</h1>
+                <span>🟢 Extension Unifiée Active</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-box">
+            <span class="stat-val" id="pop-pending" style="color: #f59e0b;">0</span>
+            <span class="stat-lbl">⏳ En attente</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-val" id="pop-prep" style="color: #a855f7;">0</span>
+            <span class="stat-lbl">☀️ Prépa Heidi</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-val" id="pop-done" style="color: #10b981;">0</span>
+            <span class="stat-lbl">✅ Rangés WEDA</span>
+        </div>
+    </div>
+
+    <div id="pop-errors-banner" style="display:none; margin-bottom:10px; padding:8px 10px; border-radius:8px; background:rgba(239,68,68,0.18); border:1px solid rgba(248,113,113,0.5); color:#fca5a5; font-size:12px; font-weight:700; cursor:pointer; text-align:center;">
+        ⚠️ <span id="pop-errors-count">0</span> erreur(s) de rangement à corriger (Cliquer pour ouvrir)
+    </div>
+
+    <div class="actions-grid">
+        <button class="btn btn-full" id="btn-run-weda-now" style="background: linear-gradient(135deg, #059669, #10b981); border: none;">
+            🚀 Ranger maintenant dans WEDA (<span id="pop-pending-btn-count">0</span>)
+        </button>
+        <button class="btn btn-primary" id="btn-open-cockpit">
+            ⚡ Cockpit Plein Écran
+        </button>
+        <button class="btn" id="btn-open-sidepanel" style="border-color: rgba(56,189,248,0.4); color: #38bdf8;">
+            📐 Panneau Latéral
+        </button>
+        <button class="btn btn-prep" id="btn-open-prep">
+            ☀️ Prépa Journée (Amont)
+        </button>
+        <button class="btn btn-concert" id="btn-open-concert">
+            🤝 Concertations (Aval)
+        </button>
+        <button class="btn btn-reunion btn-full" id="btn-open-reunion">
+            📋 Cockpit Réunion (DJ / RCP)
+        </button>
+        <button class="btn btn-full" id="btn-open-sync-coords" style="border-color: rgba(16,185,129,0.45); color: #34d399;">
+            📇 Sync Coordonnées (WEDA ↔ CareSquad)
+        </button>
+        <button class="btn btn-full" id="btn-scrape-agenda">
+            📅 Aspirer l'Agenda ouvert (MFM / CareSquad) ➔ Prépa Heidi
+        </button>
+    </div>
+
+    <div class="patient-bar" id="active-patient-box">
+        <div class="patient-bar-header">
+            <span class="patient-name" id="active-pat-name">Aucun patient détecté</span>
+            <span class="patient-source" id="active-pat-source">—</span>
+        </div>
+        <div class="jump-btns">
+            <button class="jump-btn" id="jump-weda" title="Ouvrir dans WEDA">📂 WEDA</button>
+            <button class="jump-btn" id="jump-heidi" title="Préparer / Ouvrir dans Heidi">🎙️ Heidi</button>
+            <button class="jump-btn" id="jump-cs" title="Ouvrir dans CareSquad">📅 CareSquad</button>
+            <button class="jump-btn" id="jump-idomed" title="Concertation Idomed">💬 Idomed</button>
+            <button class="jump-btn" id="jump-mfm" title="Historique MadeForMed">🟣 MFM</button>
+        </div>
+    </div>
+
+    <div class="widget-card" id="widget-profile-card">
+        <div class="widget-card-header">
+            <span class="widget-title">👤 Profil Utilisateur (BRICE)</span>
+            <span class="status-pill" id="profile-sync-status">⏳ Sync...</span>
+        </div>
+        <div style="display:flex; gap:5px; align-items:center; margin-bottom:7px;">
+            <select id="profile-select" style="flex:1; min-width:0; padding:5px 7px; border-radius:7px; border:1px solid var(--border); background:#0f172a; color:var(--text-main); font-size:12px; font-weight:600;"></select>
+            <button class="mini-btn" id="btn-profile-new" title="Créer un profil" style="flex:0 0 auto; min-width:0; padding:5px 8px;">➕</button>
+            <button class="mini-btn" id="btn-profile-save" title="Synchroniser sur BRICE" style="flex:0 0 auto; min-width:0; padding:5px 8px;">💾</button>
+            <button class="mini-btn" id="btn-profile-del" title="Supprimer ce profil" style="flex:0 0 auto; min-width:0; padding:5px 8px; color:#fca5a5;">🗑️</button>
+        </div>
+        <div id="profile-new-row" style="display:none; gap:5px; align-items:center; margin-bottom:7px;">
+            <input id="profile-new-name-input" type="text" placeholder="Nom du profil (ex: Dr [NOM], [Prénom])..." style="flex:1; min-width:0; padding:5px 7px; border-radius:7px; border:1px solid rgba(56,189,248,0.45); background:#0f172a; color:var(--text-main); font-size:11.5px;">
+            <button class="mini-btn" id="btn-profile-new-confirm" style="flex:0 0 auto; min-width:0; padding:5px 8px; background:rgba(16,185,129,0.25); border-color:#10b981;">✓</button>
+            <button class="mini-btn" id="btn-profile-new-cancel" style="flex:0 0 auto; min-width:0; padding:5px 8px;">✕</button>
+        </div>
+        <div style="border-top:1px solid var(--border); padding-top:6px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:6px;">
+                <span id="profile-mods-summary" style="font-size:11.5px; color:#cbd5e1; font-weight:600;">🧩 Modules actifs : —</span>
+                <button class="mini-btn" id="btn-profile-open-mods" type="button" style="flex:0 0 auto; min-width:0; padding:3px 8px; font-size:11px;">⚙️ Modules</button>
+            </div>
+            <div style="font-size:11px; font-weight:700; color:#94a3b8; margin-bottom:5px;">⏰ Rappels 17h</div>
+            <div style="display:flex; gap:8px 10px; align-items:center; flex-wrap:wrap; margin-bottom:6px; font-size:11.5px;">
+                <label style="display:flex; align-items:center; gap:4px; cursor:pointer;">
+                    <input type="checkbox" id="prof-rem-bio" checked> 🧪 Biologie
+                </label>
+                <label style="display:flex; align-items:center; gap:4px; cursor:pointer;">
+                    <input type="checkbox" id="prof-rem-courriers" checked> ✉️ Courriers
+                </label>
+                <label style="display:flex; align-items:center; gap:4px; cursor:pointer;" title="Rappelle à 17h de planifier les sessions Heidi du lendemain">
+                    <input type="checkbox" id="prof-rem-planif-lendemain"> 📅 Planif. lendemain (Heidi)
+                </label>
+                <label style="display:flex; align-items:center; gap:4px; cursor:pointer;" title="Rappelle à 17h d'importer les réunions dans WEDA">
+                    <input type="checkbox" id="prof-rem-reunions"> 🏛️ Import réunions
+                </label>
+            </div>
+            <div id="profile-custom-tasks-list" style="display:flex; flex-direction:column; gap:4px; margin-bottom:6px;"></div>
+            <div style="display:flex; gap:5px; align-items:center;">
+                <input id="profile-new-task-input" type="text" placeholder="Ajouter une tâche manuelle 17h..." style="flex:1; min-width:0; padding:5px 7px; border-radius:7px; border:1px solid var(--border); background:#0f172a; color:var(--text-main); font-size:11.5px;">
+                <button class="mini-btn" id="btn-profile-add-task" style="flex:0 0 auto; min-width:0; padding:5px 9px;">➕</button>
+            </div>
+            <div style="border-top:1px solid rgba(255,255,255,0.08); margin-top:7px; padding-top:6px;">
+                <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-size:11.5px; color:#e2e8f0;" title="Synchronise et valide automatiquement les coordonnées manquantes depuis le tableur (en arrière-plan, sans intervention humaine) dès l'ouverture d'une fiche patient WEDA ou CareSquad">
+                    <input type="checkbox" id="prof-auto-sync-coords">
+                    <span>📇 Sync auto coordonnées (WEDA + CareSquad)</span>
+                </label>
+                <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-size:11.5px; color:#e2e8f0; margin-top:5px;" title="Décocher sur un PC lent pour arrêter la boucle d'ouverture dossier juste après l'import du contexte WEDA, avant l'injection automatique du prompt Topo dans Ask Heidi">
+                    <input type="checkbox" id="prof-auto-topo-dossier" checked>
+                    <span>✨ Injecter prompt Topo auto (ouverture dossier)</span>
+                </label>
+                <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-size:11.5px; color:#e2e8f0; margin-top:5px;" title="Afficher la pastille flottante déplaçable « 🏁 Fin de consult » et sa check-list en coin dans les dossiers patients WEDA">
+                    <input type="checkbox" id="prof-fin-consult-enabled" checked>
+                    <span>🏁 Pastille & widget Fin de consult (WEDA)</span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <div class="widget-card" id="widget-ordo-card">
+        <div class="widget-card-header">
+            <span class="widget-title">💊 Ordonnance Numérique WEDA (4h)</span>
+            <span class="status-pill" id="pop-ordo-status">🟠 Non défini</span>
+        </div>
+        <div class="widget-btn-row">
+            <button class="mini-btn" id="btn-ordo-uncheck">⬜ Décocher (4h)</button>
+            <button class="mini-btn" id="btn-ordo-keep">☑️ Laisser cochée (4h)</button>
+        </div>
+    </div>
+
+    <div class="widget-card" id="widget-cs-sas-card">
+        <div class="widget-card-header">
+            <span class="widget-title">🩺 Accueil CareSquad & SAS</span>
+            <span class="status-pill" id="pop-cs-mode">🟢 Semaine</span>
+        </div>
+        <div class="widget-btn-row" style="margin-bottom: 6px;">
+            <button class="mini-btn" id="btn-cs-semaine" style="min-width: 70px;">🟢 Semaine</button>
+            <button class="mini-btn" id="btn-cs-weekend" style="min-width: 70px;">🌙 Week-end</button>
+            <button class="mini-btn" id="btn-cs-vacances" style="min-width: 70px;">🟠 Congés</button>
+        </div>
+        <div class="widget-btn-row">
+            <button class="mini-btn" id="btn-sas-open" style="background: rgba(2, 132, 199, 0.22); border-color: rgba(56, 189, 248, 0.4);">🩺 Ouvrir SAS (jour)</button>
+            <button class="mini-btn" id="btn-sas-close" style="background: rgba(239, 68, 68, 0.2); border-color: rgba(248, 113, 113, 0.4);">🚫 Fermer SAS (jour)</button>
+        </div>
+    </div>
+
+    <div class="modules-section">
+        <div class="modules-toggle-header" id="toggle-mods-btn">
+            <span>🧩 18 Scripts Médicaux Intégrés (Actifs)</span>
+            <span id="toggle-mods-arrow">▾</span>
+        </div>
+        <div class="modules-list" id="mods-container"></div>
+    </div>
+
+    <div class="toast-msg" id="pop-toast"></div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
