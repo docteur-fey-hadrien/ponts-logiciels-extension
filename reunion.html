@@ -1,0 +1,300 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cockpit Réunion &amp; Concertation — MSP Polliat</title>
+    <style>
+        :root {
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --dj: #0284c7;
+            --dj-bg: #e0f2fe;
+            --rcp: #7c3aed;
+            --rcp-bg: #ede9fe;
+            --ok: #16a34a;
+            --ok-bg: #dcfce7;
+            --danger: #dc2626;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+        header {
+            background: #0f172a;
+            color: #ffffff;
+            padding: 14px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        .header-sub {
+            font-size: 12px;
+            color: #94a3b8;
+            font-weight: 400;
+        }
+        .header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        button, .btn {
+            border: 1px solid transparent;
+            border-radius: 8px;
+            padding: 7px 12px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            transition: filter 0.15s ease, transform 0.1s ease;
+        }
+        button:hover, .btn:hover { filter: brightness(0.95); }
+        .btn-dark { background: #1e293b; color: #e2e8f0; border-color: #334155; }
+        .btn-primary { background: #0284c7; color: #ffffff; }
+        .btn-rcp { background: #7c3aed; color: #ffffff; }
+        .btn-success { background: #16a34a; color: #ffffff; }
+        .btn-outline { background: #ffffff; color: #334155; border-color: #cbd5e1; }
+        .btn-danger { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+
+        .toolbar {
+            max-width: 1280px;
+            margin: 18px auto 0;
+            padding: 0 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .tab {
+            background: #ffffff;
+            color: #475569;
+            border: 1px solid var(--border);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .tab.active {
+            background: #0f172a;
+            color: #ffffff;
+            border-color: #0f172a;
+        }
+        .badge-count {
+            background: rgba(148, 163, 184, 0.25);
+            padding: 1px 7px;
+            border-radius: 999px;
+            font-size: 12px;
+            margin-left: 4px;
+        }
+        .filters {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        select, input[type="text"] {
+            padding: 7px 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 13px;
+            background: #ffffff;
+            color: var(--text);
+        }
+
+        main {
+            max-width: 1280px;
+            margin: 16px auto 40px;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .empty-state {
+            background: var(--card);
+            border: 1px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--muted);
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 18px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            border-left: 5px solid var(--dj);
+        }
+        .card.type-RCP { border-left-color: var(--rcp); }
+        .card.type-SASPAS { border-left-color: #0d9488; }
+        .card.status-vu { opacity: 0.72; background: #f8fafc; }
+
+        .card-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .patient-title {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+        .patient-name {
+            font-size: 17px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .pill {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+        .pill-DJ { background: var(--dj-bg); color: var(--dj); }
+        .pill-RCP { background: var(--rcp-bg); color: var(--rcp); }
+        .pill-SASPAS { background: #ccfbf1; color: #0f766e; }
+        .pill-vu { background: var(--ok-bg); color: var(--ok); }
+        .pill-a_voir { background: #fef3c7; color: #b45309; }
+
+        .meta-line {
+            margin-top: 5px;
+            font-size: 12.5px;
+            color: var(--muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .card-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .context-box {
+            margin-top: 12px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 12px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            max-height: 420px;
+            overflow-y: auto;
+            display: none;
+        }
+        .context-box.open { display: block; }
+
+        .note-row {
+            margin-top: 12px;
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+        }
+        .note-row textarea {
+            flex: 1;
+            min-height: 44px;
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 13px;
+            resize: vertical;
+        }
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #0f172a;
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+            z-index: 9999;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div>
+            <div class="header-title">
+                <span>🩺 Cockpit Réunion &amp; Concertation</span>
+                <span class="header-sub" id="sync-status">Synchronisé avec Brice</span>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button class="btn-dark" id="btn-toggle-sel">☑️ Tout / Aucun</button>
+            <button class="btn-dark" id="btn-copy-odj">📄 Copier l'ordre du jour</button>
+            <button class="btn-dark" id="btn-archive-selected">📦 Archiver cochés</button>
+            <button class="btn-dark" id="btn-clear-done">🧹 Archiver les vus</button>
+            <button class="btn-dark" id="btn-open-trash">🗑️ Corbeille <span class="badge-count" id="count-trash">0</span></button>
+            <button class="btn-dark" id="btn-restore-selected" style="display:none;background:#0284c7;">♻️ Restaurer cochés</button>
+            <button class="btn-dark" id="btn-empty-trash" style="display:none;background:#dc2626;">🔥 Vider la corbeille</button>
+            <a class="btn btn-dark" href="cockpit.html">📊 Cockpit Général</a>
+        </div>
+    </header>
+
+    <div class="toolbar">
+        <div class="tabs">
+            <button class="tab active" data-type="ALL">Tous <span class="badge-count" id="count-all">0</span></button>
+            <button class="tab" data-type="DJ">🩺 DJ — Eva HENRY <span class="badge-count" id="count-dj">0</span></button>
+            <button class="tab" data-type="SASPAS">🎓 SASPAS — Interne <span class="badge-count" id="count-saspas">0</span></button>
+            <button class="tab" data-type="RCP">👥 RCP — Équipe <span class="badge-count" id="count-rcp">0</span></button>
+        </div>
+        <div class="filters">
+            <input type="text" id="search-input" placeholder="Filtrer par nom, DDN, auteur...">
+            <select id="status-filter">
+                <option value="a_voir">À voir</option>
+                <option value="ALL">Tous les statuts</option>
+                <option value="vu">Déjà vus</option>
+                <option value="corbeille">🗑️ Corbeille</option>
+            </select>
+        </div>
+    </div>
+
+    <main id="cards-container">
+        <div class="empty-state">Chargement des dossiers de réunion...</div>
+    </main>
+
+    <div class="toast" id="toast"></div>
+
+        <script src="reunion_app.js"></script>
+</body>
+</html>
