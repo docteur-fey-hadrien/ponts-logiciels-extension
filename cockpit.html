@@ -1,0 +1,2359 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ Cockpit Centralisé WEDA & Heidi</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+    <style>
+        :root {
+            /* THÈME SOMBRE MODERNE (Défaut : Slate / Twilight aéré) */
+            --bg-body: #090d16;
+            --bg-sidebar: #0f172a;
+            --bg-panel: #111c35;
+            --bg-card: #18223c;
+            --bg-card-hover: #1f2c4c;
+            --bg-card-active: #1d3368;
+            --bg-input: #0b1122;
+            --text-main: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --text-faint: #64748b;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(255, 255, 255, 0.16);
+            --border-active: #38bdf8;
+            --primary: #0284c7;
+            --primary-gradient: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+            --primary-hover: linear-gradient(135deg, #0369a1 0%, #1d4ed8 100%);
+            --success: #10b981;
+            --success-bg: rgba(16, 185, 129, 0.12);
+            --warning: #f59e0b;
+            --warning-bg: rgba(245, 158, 11, 0.12);
+            --danger: #ef4444;
+            --danger-bg: rgba(239, 68, 68, 0.12);
+            --sky: #38bdf8;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+            --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.45);
+            --card-radius: 14px;
+            --badge-radius: 8px;
+        }
+
+        /* THÈME CLAIR / LUMINEUX OPTIONNEL (Sérénité médicale) */
+        body.light-theme {
+            --bg-body: #f1f5f9;
+            --bg-sidebar: #ffffff;
+            --bg-panel: #ffffff;
+            --bg-card: #f8fafc;
+            --bg-card-hover: #f1f5f9;
+            --bg-card-active: #e0f2fe;
+            --bg-input: #ffffff;
+            --text-main: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --text-faint: #94a3b8;
+            --border-color: rgba(0, 0, 0, 0.08);
+            --border-hover: rgba(0, 0, 0, 0.15);
+            --border-active: #0284c7;
+            --primary: #0284c7;
+            --primary-gradient: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+            --primary-hover: linear-gradient(135deg, #0369a1 0%, #1d4ed8 100%);
+            --success: #059669;
+            --success-bg: rgba(16, 185, 129, 0.1);
+            --warning: #d97706;
+            --warning-bg: rgba(245, 158, 11, 0.1);
+            --danger: #dc2626;
+            --danger-bg: rgba(239, 68, 68, 0.1);
+            --sky: #0284c7;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        /* 3e THÈME : FUTURISTE BLEU / TURQUOISE / VERT ÉMERAUDE (Fond clair non-blanc) */
+        body.cyber-teal-theme {
+            --bg-body: radial-gradient(circle at 10% 12%, rgba(6, 182, 212, 0.18) 0%, transparent 45%),
+                       radial-gradient(circle at 90% 88%, rgba(16, 185, 129, 0.16) 0%, transparent 48%),
+                       #dff2f5;
+            --bg-sidebar: rgba(218, 243, 247, 0.88);
+            --bg-panel: rgba(227, 247, 249, 0.86);
+            --bg-card: rgba(236, 251, 252, 0.88);
+            --bg-card-hover: rgba(214, 244, 246, 0.96);
+            --bg-card-active: linear-gradient(135deg, rgba(6, 182, 212, 0.20), rgba(16, 185, 129, 0.18));
+            --bg-input: rgba(240, 252, 253, 0.92);
+            --text-main: #062a35;
+            --text-secondary: #0f4c5c;
+            --text-muted: #296b78;
+            --text-faint: #4b8994;
+            --border-color: rgba(13, 148, 136, 0.22);
+            --border-hover: rgba(8, 145, 178, 0.45);
+            --border-active: #0d9488;
+            --primary: #0891b2;
+            --primary-gradient: linear-gradient(135deg, #0891b2 0%, #0d9488 52%, #10b981 100%);
+            --primary-hover: linear-gradient(135deg, #06b6d4 0%, #14b8a6 52%, #34d399 100%);
+            --success: #059669;
+            --success-bg: rgba(16, 185, 129, 0.14);
+            --warning: #d97706;
+            --warning-bg: rgba(245, 158, 11, 0.14);
+            --danger: #e11d48;
+            --danger-bg: rgba(225, 29, 72, 0.12);
+            --sky: #0891b2;
+            --shadow-sm: 0 2px 10px rgba(8, 145, 178, 0.10);
+            --shadow-md: 0 8px 22px rgba(13, 148, 136, 0.14);
+            --shadow-lg: 0 16px 34px rgba(8, 145, 178, 0.18);
+        }
+        body.cyber-teal-theme header,
+        body.cyber-teal-theme .cockpit-zones-nav,
+        body.cyber-teal-theme .sidebar,
+        body.cyber-teal-theme .zone-card {
+            backdrop-filter: blur(10px);
+        }
+        body.cyber-teal-theme .brand-logo {
+            background: var(--primary-gradient);
+            box-shadow: 0 0 14px rgba(13, 148, 136, 0.35);
+        }
+        body.cyber-teal-theme .stat-card {
+            border-color: rgba(13, 148, 136, 0.28);
+            box-shadow: 0 2px 10px rgba(8, 145, 178, 0.08);
+        }
+        body.cyber-teal-theme .patient-card.active {
+            border-color: #0d9488;
+            box-shadow: 0 0 14px rgba(13, 148, 136, 0.22), inset 0 0 10px rgba(16, 185, 129, 0.10);
+        }
+        body.cyber-teal-theme .zone-tab-btn.active,
+        body.cyber-teal-theme .btn-primary {
+            box-shadow: 0 4px 14px rgba(13, 148, 136, 0.30);
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg-body);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", "Helvetica Neue", Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            letter-spacing: -0.01em;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* -------------------------------------------------------------
+           HEADER : AÉRÉ, ÉLÉGANT ET FONCTIONNEL
+           ------------------------------------------------------------- */
+        header {
+            background: var(--bg-sidebar);
+            border-bottom: 1px solid var(--border-color);
+            padding: 14px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-sm);
+            z-index: 10;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+        }
+
+        .brand-text h1 {
+            margin: 0;
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .badge-hub {
+            background: var(--success-bg);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 3px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .badge-hub::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--success);
+            box-shadow: 0 0 8px var(--success);
+        }
+
+        .header-stats {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 6px 14px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12.5px;
+            color: var(--text-muted);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-card b {
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .stat-pill-auto {
+            border-color: rgba(16, 185, 129, 0.35);
+            background: rgba(16, 185, 129, 0.08);
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* -------------------------------------------------------------
+           BOUTONS MODERNES & CALL-TO-ACTIONS
+           ------------------------------------------------------------- */
+        .btn {
+            border: none;
+            padding: 9px 18px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: inherit;
+            outline: none;
+            user-select: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: 0 4px 16px rgba(2, 132, 199, 0.35);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.45);
+            filter: brightness(1.05);
+        }
+
+        .btn-debrief-ia {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: #ffffff;
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+        }
+
+        .btn-debrief-ia:hover {
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+            filter: brightness(1.1);
+        }
+
+        .badge-praticien {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--sky);
+            background: rgba(2, 132, 199, 0.12);
+            border: 1px solid rgba(2, 132, 199, 0.25);
+            padding: 2px 7px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .cockpit-praticien-select {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--sky);
+            background: rgba(2, 132, 199, 0.14);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            padding: 2px 6px;
+            border-radius: 7px;
+            cursor: pointer;
+            max-width: 175px;
+            outline: none;
+            font-family: inherit;
+        }
+        .cockpit-praticien-select:hover {
+            border-color: var(--sky);
+            background: rgba(2, 132, 199, 0.22);
+        }
+        .cockpit-praticien-select option {
+            background: #0f172a;
+            color: #f8fafc;
+        }
+        body.light-mode .cockpit-praticien-select {
+            color: #0369a1;
+            background: rgba(2, 132, 199, 0.10);
+            border-color: rgba(2, 132, 199, 0.35);
+        }
+        body.light-mode .cockpit-praticien-select option {
+            background: #ffffff;
+            color: #0f172a;
+        }
+
+        .praticien-select-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            padding: 5px 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        .praticien-select-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .select-praticien-filtre {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .select-praticien-filtre option {
+            background: var(--bg-card);
+            color: var(--text-main);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-hover);
+        }
+
+        .btn-danger {
+            background: var(--danger-bg);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-danger:hover {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+        }
+
+        /* -------------------------------------------------------------
+           MENU DÉROULANT DE SUPPRESSION & SÉLECTION
+           ------------------------------------------------------------- */
+        .dropdown-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 8px;
+            min-width: 310px;
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            animation: toastSlideIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 14px;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            color: var(--text-main);
+            user-select: none;
+            background: transparent;
+            border: none;
+            width: 100%;
+            text-align: left;
+            font-family: inherit;
+        }
+
+        .dropdown-item:hover {
+            background: var(--bg-card-hover);
+        }
+
+        .dropdown-item.disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .dropdown-item-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dropdown-icon {
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .dropdown-item-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dropdown-item-title {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .dropdown-item-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 1px;
+        }
+
+        .dropdown-danger:hover {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+        }
+
+        .dropdown-danger:hover .dropdown-item-sub {
+            color: #fca5a5;
+        }
+
+        .dropdown-count-badge {
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: var(--bg-input);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+        }
+
+        .dropdown-count-badge.danger {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+
+        .dropdown-count-badge.subtle {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border-color: rgba(16, 185, 129, 0.25);
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: var(--border-color);
+            margin: 4px 6px;
+        }
+
+        /* -------------------------------------------------------------
+           BARRE D'ACTION SÉLECTION SIDEBAR
+           ------------------------------------------------------------- */
+        .selection-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 18px;
+            background: rgba(255, 255, 255, 0.02);
+            border-bottom: 1px solid var(--border-color);
+            font-size: 12px;
+        }
+
+        .select-all-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            user-select: none;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .select-all-label input[type="checkbox"] {
+            width: 15px;
+            height: 15px;
+            cursor: pointer;
+            accent-color: #0284c7;
+        }
+
+        .selection-toolbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-sidebar-action {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 4px 9px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-sidebar-action:hover:not(:disabled) {
+            background: var(--bg-card-hover);
+            border-color: var(--border-hover);
+        }
+
+        .btn-sidebar-action:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .btn-sidebar-action-danger {
+            color: #f87171;
+            border-color: rgba(239, 68, 68, 0.3);
+            background: rgba(239, 68, 68, 0.08);
+        }
+
+        .btn-sidebar-action-danger:hover {
+            background: rgba(239, 68, 68, 0.18);
+            color: #fca5a5;
+        }
+
+        .btn-icon-square {
+            width: 38px;
+            height: 38px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 15px;
+            transition: all 0.15s ease;
+        }
+
+        .btn-icon-square:hover {
+            color: var(--text-main);
+            background: var(--bg-card-hover);
+            border-color: var(--border-hover);
+        }
+
+        /* -------------------------------------------------------------
+           DISPOSITION PRINCIPALE (LAYOUT AÉRÉ)
+           ------------------------------------------------------------- */
+        .layout {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            background: var(--bg-body);
+        }
+
+        /* -------------------------------------------------------------
+           COLONNE GAUCHE (FILE D'ATTENTE PATIENTS)
+           ------------------------------------------------------------- */
+        .sidebar {
+            width: 460px;
+            min-width: 380px;
+            max-width: 520px;
+            background: var(--bg-sidebar);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            flex-shrink: 0;
+            z-index: 5;
+        }
+
+        .sidebar-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: var(--bg-sidebar);
+        }
+
+        .search-box-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            color: var(--text-muted);
+            font-size: 14px;
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 10px 38px 10px 38px;
+            color: var(--text-main);
+            font-size: 13.5px;
+            outline: none;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+        }
+
+        .search-clear {
+            position: absolute;
+            right: 12px;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 14px;
+            padding: 4px;
+            display: none;
+        }
+
+        .search-clear:hover {
+            color: var(--text-main);
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 2px;
+        }
+
+        .filter-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-tab {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+        }
+
+        .filter-tab:hover {
+            color: var(--text-main);
+            border-color: var(--border-hover);
+        }
+
+        .filter-tab.active {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 2px 10px rgba(2, 132, 199, 0.35);
+        }
+
+        .filter-count {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 1px 6px;
+            border-radius: 10px;
+            font-size: 10.5px;
+            font-weight: 700;
+        }
+
+        body.light-theme .filter-tab:not(.active) .filter-count {
+            background: rgba(0, 0, 0, 0.08);
+        }
+
+        .queue-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 14px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .queue-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .queue-list::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        /* -------------------------------------------------------------
+           CARTES PATIENTS (LISTE DE GAUCHE)
+           ------------------------------------------------------------- */
+        .patient-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--card-radius);
+            padding: 14px 16px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .patient-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .patient-card.active {
+            background: var(--bg-card-active);
+            border-color: var(--border-active);
+            box-shadow: 0 0 0 1px var(--border-active), var(--shadow-md);
+        }
+
+        .patient-card.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 14px;
+            bottom: 14px;
+            width: 4px;
+            background: var(--sky);
+            border-radius: 0 4px 4px 0;
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .source-tag {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 6px;
+            letter-spacing: 0.3px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .tag-heidi { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.25); }
+        .tag-bio { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.25); }
+        .tag-courrier { background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.25); }
+        .tag-dmp { background: rgba(20, 184, 166, 0.18); color: #2dd4bf; border: 1px solid rgba(45, 212, 191, 0.45); }
+        .tag-batch { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.25); }
+
+        .card-time {
+            font-size: 11.5px;
+            color: var(--text-faint);
+            font-weight: 500;
+        }
+
+        .card-patient-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-checkbox {
+            width: 17px;
+            height: 17px;
+            cursor: pointer;
+            accent-color: #0284c7;
+            border-radius: 4px;
+            flex-shrink: 0;
+            margin: 0;
+            transition: transform 0.15s ease;
+        }
+
+        .card-checkbox:hover {
+            transform: scale(1.15);
+        }
+
+        .patient-card.unselected {
+            opacity: 0.62;
+            filter: grayscale(0.2);
+        }
+
+        .patient-card.unselected:hover {
+            opacity: 0.9;
+            filter: none;
+        }
+
+        .patient-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #1e293b, #334155);
+            color: #e2e8f0;
+            font-weight: 700;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 1px solid var(--border-color);
+        }
+
+        .patient-card.active .patient-avatar {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: transparent;
+        }
+
+        .card-patient-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .card-name {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .card-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .card-preview {
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            line-height: 1.45;
+            max-height: 38px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            padding-left: 2px;
+        }
+
+        .card-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 2px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .status-badge {
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 2px 7px;
+            border-radius: 6px;
+        }
+
+        .status-attente { background: var(--warning-bg); color: var(--warning); }
+        .status-en-cours { background: rgba(56, 189, 248, 0.15); color: var(--sky); }
+        .status-termine { background: var(--success-bg); color: var(--success); }
+        .status-erreur { background: var(--danger-bg); color: #f87171; }
+
+        .card-quick-actions {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn-card-action {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 13.5px;
+            padding: 4px 6px;
+            border-radius: 6px;
+            transition: all 0.15s ease;
+        }
+
+        .btn-card-action:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* -------------------------------------------------------------
+           ZONE DÉTAIL (COLONNE DROITE : PLEIN ÉCRAN AÉRÉ)
+           ------------------------------------------------------------- */
+        .detail-view {
+            flex: 1;
+            background: var(--bg-body);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .detail-header {
+            padding: 20px 32px;
+            background: var(--bg-sidebar);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .detail-patient-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .detail-avatar-large {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: var(--primary-gradient);
+            color: white;
+            font-weight: 800;
+            font-size: 19px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+            flex-shrink: 0;
+        }
+
+        .detail-titles {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .detail-patient-name {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .detail-chips {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+        }
+
+        .detail-chip {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .detail-chip b {
+            color: var(--text-main);
+        }
+
+        .detail-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* CONTENU INTÉRIEUR DU DÉTAIL */
+        .detail-content {
+            flex: 1;
+            padding: 24px 32px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .detail-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .detail-content::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        /* BLOCS DU DÉTAIL */
+        .glass-panel {
+            background: var(--bg-sidebar);
+            border: 1px solid var(--border-color);
+            border-radius: var(--card-radius);
+            padding: 18px 22px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .panel-title {
+            margin: 0;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--sky);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* FORMULAIRE IDENTITÉ MODIFIABLE */
+        .identity-inputs-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr auto;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .input-label {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .form-input {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 9px 14px;
+            color: var(--text-main);
+            font-size: 13.5px;
+            outline: none;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+        }
+
+        /* TEXTE OBSERVATION ENRICHI */
+        .obs-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 400px;
+        }
+
+        .obs-text-view {
+            background: var(--bg-sidebar);
+            border: 1px solid var(--border-color);
+            border-radius: var(--card-radius);
+            padding: 22px 26px;
+            font-size: 14.5px;
+            line-height: 1.65;
+            color: var(--text-secondary);
+            flex: 1;
+            overflow-y: auto;
+            word-break: break-word;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .obs-text-view strong, .obs-text-view b {
+            color: var(--sky);
+            font-weight: 700;
+        }
+
+        body.light-theme .obs-text-view strong,
+        body.light-theme .obs-text-view b {
+            color: #0369a1;
+        }
+
+        .obs-text-view p {
+            margin: 0 0 8px 0;
+            line-height: 1.55;
+        }
+
+        .obs-text-view ul, .obs-text-view ol {
+            margin: 4px 0 10px 22px;
+            padding: 0;
+        }
+
+        .obs-text-view li {
+            margin-bottom: 4px;
+        }
+
+        .obs-text-edit {
+            width: 100%;
+            height: 100%;
+            min-height: 380px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: var(--card-radius);
+            padding: 20px 24px;
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+            font-size: 13.5px;
+            line-height: 1.6;
+            resize: none;
+            outline: none;
+            box-sizing: border-box;
+            box-shadow: var(--shadow-sm);
+        }
+
+                /* BARRE D'OUTILS DE L'EDITEUR RICHE */
+        .editor-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 7px 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-bottom: none;
+            border-radius: var(--card-radius) var(--card-radius) 0 0;
+            user-select: none;
+        }
+
+        .btn-tb {
+            background: var(--bg-input);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            padding: 4px 9px;
+            font-size: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+            line-height: 1.2;
+        }
+
+        .btn-tb:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .tb-sep {
+            width: 1px;
+            height: 18px;
+            background: var(--border-color);
+            margin: 0 4px;
+        }
+
+        .btn-tb-mode {
+            background: rgba(2, 132, 199, 0.15);
+            color: var(--sky);
+            border-color: rgba(2, 132, 199, 0.3);
+            margin-left: auto;
+        }
+
+        .btn-tb-mode:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* STYLES EDITEUR CONTENTEDITABLE */
+        .obs-text-edit[contenteditable="true"] {
+            width: 100%;
+            height: 100%;
+            min-height: 380px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 0 0 var(--card-radius) var(--card-radius);
+            padding: 20px 24px;
+            font-size: 14.5px;
+            line-height: 1.65;
+            color: var(--text-primary);
+            font-family: inherit;
+            outline: none;
+            overflow-y: auto;
+            word-break: break-word;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15);
+            cursor: text;
+        }
+
+        .obs-text-edit[contenteditable="true"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+        }
+
+        .obs-text-edit[contenteditable="true"] strong,
+        .obs-text-edit[contenteditable="true"] b {
+            color: var(--sky);
+            font-weight: 700;
+        }
+
+        body.light-theme .obs-text-edit[contenteditable="true"] strong,
+        body.light-theme .obs-text-edit[contenteditable="true"] b {
+            color: #0369a1;
+        }
+
+        .obs-text-edit[contenteditable="true"] u {
+            text-decoration: underline;
+        }
+
+        .obs-text-edit[contenteditable="true"] p {
+            margin: 0 0 8px 0;
+            line-height: 1.55;
+        }
+
+        .obs-text-edit[contenteditable="true"] ul,
+        .obs-text-edit[contenteditable="true"] ol {
+            margin: 4px 0 10px 24px;
+            padding: 0;
+        }
+
+        .obs-text-edit[contenteditable="true"] li {
+            margin-bottom: 4px;
+        }
+
+        .obs-text-edit[contenteditable="true"] h1,
+        .obs-text-edit[contenteditable="true"] h2,
+        .obs-text-edit[contenteditable="true"] h3 {
+            margin: 10px 0 4px 0;
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        .obs-text-edit:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+        }
+
+        /* -------------------------------------------------------------
+           EMPTY STATE (AUCUNE SÉLECTION)
+           ------------------------------------------------------------- */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--text-muted);
+            text-align: center;
+            padding: 60px 40px;
+            user-select: none;
+        }
+
+        .empty-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .empty-state h3 {
+            color: var(--text-main);
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+        }
+
+        .empty-state p {
+            font-size: 14px;
+            max-width: 440px;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* -------------------------------------------------------------
+           TOAST NOTIFICATIONS NON BLOQUANTES
+           ------------------------------------------------------------- */
+        #toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        .toast {
+            background: var(--bg-panel);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-size: 13.5px;
+            font-weight: 600;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            pointer-events: auto;
+            animation: toastSlideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .toast-success { border-left: 4px solid var(--success); }
+        .toast-info { border-left: 4px solid var(--sky); }
+        .toast-error { border-left: 4px solid var(--danger); }
+
+        @keyframes toastSlideIn {
+            from { opacity: 0; transform: translateY(12px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes toastFadeOut {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(10px); }
+        }
+    
+        /* =============================================================
+           EXTENSION CHROME : MODE SIDE PANEL ADAPTATIF & MODULES AMONT/AVAL
+           ============================================================= */
+        .btn-prep-amont {
+            background: linear-gradient(135deg, #d97706 0%, #ea580c 100%);
+            color: #ffffff;
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(217, 119, 6, 0.35);
+        }
+        .btn-prep-amont:hover {
+            filter: brightness(1.08);
+            box-shadow: 0 6px 18px rgba(217, 119, 6, 0.5);
+        }
+        .btn-concert-aval {
+            background: linear-gradient(135deg, #0d9488 0%, #059669 100%);
+            color: #ffffff;
+            border: 1px solid rgba(16, 185, 129, 0.45);
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+        }
+        .btn-concert-aval:hover {
+            filter: brightness(1.08);
+        }
+        .concertation-panel {
+            background: var(--bg-card);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: var(--card-radius);
+            padding: 16px 18px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-sm);
+        }
+        .concert-actions-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .btn-bridge {
+            padding: 7px 12px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.14);
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+        }
+        .btn-bridge:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.1);
+        }
+        .btn-bridge-idomed { background: linear-gradient(135deg, #0284c7, #0369a1); }
+        .btn-bridge-cs-rdv { background: linear-gradient(135deg, #4f46e5, #4338ca); }
+        .btn-bridge-cs-sms { background: linear-gradient(135deg, #059669, #047857); }
+        .btn-bridge-mfm { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
+        .btn-bridge-weda { background: linear-gradient(135deg, #334155, #1e293b); }
+        .btn-bridge-heidi { background: linear-gradient(135deg, #d97706, #b45309); }
+
+        @media (max-width: 900px) {
+            header {
+                padding: 10px 14px;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .header-stats {
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+            .header-actions {
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+            .layout {
+                flex-direction: column;
+                overflow-y: auto;
+            }
+            .sidebar {
+                width: 100% !important;
+                max-height: 44vh;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+            .detail-view {
+                width: 100% !important;
+                overflow-y: visible;
+            }
+            .identity-inputs-grid {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+        /* =============================================================
+           FILTRES STATUT & BARRE DES ZONES SPÉCIFIQUES
+           ============================================================= */
+        .status-filter-tabs {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            padding: 6px 0 2px;
+        }
+        .status-filter-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 9px;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-input);
+            color: var(--text-muted);
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .status-filter-tab:hover {
+            border-color: var(--border-hover);
+            color: var(--text-main);
+        }
+        .status-filter-tab.active {
+            background: rgba(56, 189, 248, 0.16);
+            border-color: var(--sky);
+            color: var(--sky);
+        }
+        .status-filter-tab .filter-count {
+            font-size: 10.5px;
+            opacity: 0.85;
+            background: rgba(255,255,255,0.08);
+            padding: 0 5px;
+            border-radius: 999px;
+        }
+
+        .cockpit-zones-nav {
+            display: flex;
+            gap: 8px;
+            padding: 8px 18px;
+            background: var(--bg-sidebar);
+            border-bottom: 1px solid var(--border-color);
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .zone-tab-btn {
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            padding: 7px 13px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+        }
+        .zone-tab-btn:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+            color: var(--text-main);
+        }
+        .zone-tab-btn.active {
+            background: var(--primary-gradient);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 3px 10px rgba(2, 132, 199, 0.32);
+        }
+        .zone-tab-count {
+            background: rgba(0, 0, 0, 0.25);
+            padding: 1px 7px;
+            border-radius: 999px;
+            font-size: 11px;
+        }
+        .cockpit-zone-panel {
+            display: none;
+            padding: 18px 22px 32px;
+            max-width: 1560px;
+            margin: 0 auto;
+            width: 100%;
+            overflow-y: auto;
+            flex: 1;
+        }
+        .cockpit-zone-panel.active {
+            display: block;
+        }
+        .zone-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: var(--card-radius);
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow-sm);
+        }
+        .zone-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 14px;
+            align-items: start;
+        }
+        .zone-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .zone-input {
+            padding: 7px 11px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-input);
+            color: var(--text-main);
+            font-size: 13px;
+        }
+        .multiday-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 7px 10px;
+            margin-bottom: 10px;
+            border-radius: 9px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            align-items: center;
+            font-size: 12px;
+        }
+        .multiday-label {
+            font-weight: 700;
+            opacity: 0.78;
+            white-space: nowrap;
+            font-size: 11.5px;
+        }
+        .multiday-chip {
+            padding: 3px 9px;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-main);
+            cursor: pointer;
+            font-size: 11.5px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.12s;
+        }
+        .multiday-chip:hover {
+            border-color: #60a5fa;
+        }
+        .multiday-chip.active {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: #ffffff;
+            border-color: #60a5fa;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+        }
+        .multiday-chip .md-cnt {
+            opacity: 0.75;
+            font-size: 10.5px;
+        }
+        .multiday-range-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-left: auto;
+            flex-wrap: wrap;
+        }
+        .multiday-range-input {
+            padding: 3px 6px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-size: 11.5px;
+        }
+        .multiday-preset-btn {
+            padding: 3px 8px;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            background: rgba(56, 189, 248, 0.12);
+            color: var(--text-main);
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        .multiday-preset-btn:hover {
+            border-color: #38bdf8;
+        }
+        .multiday-clear-btn {
+            border: 1px solid rgba(239, 68, 68, 0.45);
+            background: rgba(239, 68, 68, 0.14);
+            color: #f87171;
+            border-radius: 999px;
+            padding: 3px 8px;
+            cursor: pointer;
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+        .sidebar-multiday-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            align-items: center;
+            margin-top: 5px;
+        }
+        .zone-item-row {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 11px 13px;
+            margin-bottom: 9px;
+        }
+        .zone-item-row.is-vu {
+            opacity: 0.68;
+        }
+        .badge-copied {
+            background: var(--success-bg);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        .reunion-context-box {
+            margin-top: 8px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-left: 3px solid var(--sky);
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 12px;
+            line-height: 1.45;
+            white-space: pre-wrap;
+            max-height: 320px;
+            overflow-y: auto;
+            display: none;
+        }
+        .reunion-context-box.open {
+            display: block;
+        }
+        .reunion-note-row {
+            margin-top: 8px;
+            display: flex;
+            gap: 6px;
+            align-items: flex-start;
+        }
+        .reunion-note-row textarea {
+            flex: 1;
+            min-height: 38px;
+            padding: 6px 9px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-input);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 12.5px;
+            resize: vertical;
+        }
+        .cockpit-batch-banner {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 9px 18px;
+            background: linear-gradient(90deg, rgba(217, 119, 6, 0.22), rgba(220, 38, 38, 0.18));
+            border-bottom: 1.5px solid rgba(251, 191, 36, 0.55);
+            color: #fef3c7;
+            font-size: 12.5px;
+            font-weight: 700;
+        }
+        .queue-section-header {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 6px 10px;
+            margin: 6px 2px 4px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .queue-section-header.pending {
+            background: rgba(245, 158, 11, 0.14);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.32);
+        }
+        .queue-section-header.done {
+            background: rgba(16, 185, 129, 0.12);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.30);
+            margin-top: 12px;
+        }
+        .pros-debrief-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 10px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            background: rgba(15, 23, 42, 0.35);
+            border: 1px solid var(--border-color);
+        }
+        .pros-role-pills, .pros-week-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            align-items: center;
+        }
+        .pros-role-pill {
+            cursor: pointer;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-main);
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+        .pros-role-pill.active {
+            background: #2563eb;
+            border-color: #60a5fa;
+            color: #ffffff;
+        }
+        .pros-debrief-table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+        }
+        .pros-debrief-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+        }
+        .pros-debrief-table th {
+            text-align: left;
+            padding: 9px 10px;
+            background: rgba(30, 41, 59, 0.72);
+            border-bottom: 1px solid var(--border-color);
+            font-size: 11.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .pros-debrief-table td {
+            padding: 9px 10px;
+            vertical-align: top;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+        }
+        .pros-debrief-table tr.pros-complex-row {
+            background: rgba(245, 158, 11, 0.11);
+        }
+        .pros-complex-badge {
+            display: inline-block;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: rgba(239, 68, 68, 0.18);
+            border: 1px solid rgba(248, 113, 113, 0.5);
+            color: #fca5a5;
+            font-size: 10.5px;
+            font-weight: 800;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- =============================================================
+         EN-TÊTE PRINCIPAL : BRANDING, STATS, ACTIONS & THÈME
+         ============================================================= -->
+    <header>
+        <div class="header-brand">
+            <div class="brand-logo">⚡</div>
+            <div class="brand-text">
+                <h1>
+                    <span>Cockpit WEDA & Heidi</span>
+                    <span class="badge-hub" style="background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.35);">🟢 Poste Local Dédié</span>
+                </h1>
+            </div>
+        </div>
+
+        <div class="header-stats">
+            <div class="stat-card">
+                <span>Total :</span>
+                <b id="stat-total">0</b>
+            </div>
+            <div class="stat-card">
+                <span style="color:var(--warning);">⏳ En attente :</span>
+                <b id="stat-pending" style="color:var(--warning);">0</b>
+            </div>
+            <div class="stat-card">
+                <span style="color:var(--success);">✅ Rangés :</span>
+                <b id="stat-done" style="color:var(--success);">0</b>
+            </div>
+            <div class="stat-card stat-pill-auto" id="stat-auto20" title="Rangement automatique programmé à 20h30 sur l'ordinateur BLEU (dossiers non rangés uniquement)">
+                <span>⏰ 20h30 :</span>
+                <b>Actif (BLEU)</b>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <button class="btn-icon-square" id="btn-theme-toggle" data-inline-click="toggleTheme()" title="Changer de thème (Sombre 🌙 / Clair ☀️ / Futuriste Turquoise 💎)">
+                🌙
+            </button>
+            <button class="btn btn-secondary" data-inline-click="importerManuellement()">
+                📥 Ajouter / Coller
+            </button>
+            <div class="dropdown-wrapper" id="dropdown-delete-wrapper">
+                <button class="btn btn-danger" id="btn-delete-menu" data-inline-click="toggleDeleteMenu(event)" title="Supprimer la sélection ou vider toute la file">
+                    🗑️ Supprimer <span id="btn-delete-badge" style="display:none; font-size:11px; background:rgba(0,0,0,0.28); padding:1px 6px; border-radius:10px; margin-left:2px;"></span> ▾
+                </button>
+                <div class="dropdown-menu" id="delete-menu" style="display:none;">
+                    <button class="dropdown-item" id="menu-del-sel" data-inline-click="supprimerSelection()">
+                        <div class="dropdown-item-left">
+                            <span class="dropdown-icon">🗑️</span>
+                            <div class="dropdown-item-text">
+                                <div class="dropdown-item-title">Supprimer les éléments sélectionnés</div>
+                                <div class="dropdown-item-sub">Supprime les dossiers cochés du Cockpit</div>
+                            </div>
+                        </div>
+                        <span class="dropdown-count-badge" id="menu-sel-count">0</span>
+                    </button>
+                    <button class="dropdown-item dropdown-danger" data-inline-click="supprimerTout()">
+                        <div class="dropdown-item-left">
+                            <span class="dropdown-icon">💥</span>
+                            <div class="dropdown-item-text">
+                                <div class="dropdown-item-title">Supprimer l'ensemble</div>
+                                <div class="dropdown-item-sub">Vide complètement la file d'attente</div>
+                            </div>
+                        </div>
+                        <span class="dropdown-count-badge danger" id="menu-all-count">0</span>
+                    </button>
+                    <div class="dropdown-divider"></div>
+                    <button class="dropdown-item dropdown-subtle" data-inline-click="viderRanges()">
+                        <div class="dropdown-item-left">
+                            <span class="dropdown-icon">🧹</span>
+                            <div class="dropdown-item-text">
+                                <div class="dropdown-item-title">Nettoyer les rangés</div>
+                                <div class="dropdown-item-sub">Supprime uniquement les observations déjà rangées</div>
+                            </div>
+                        </div>
+                        <span class="dropdown-count-badge subtle" id="menu-done-count">0</span>
+                    </button>
+                </div>
+            </div>
+            <button class="btn btn-warning" id="btn-retry-all-errors" data-inline-click="relancerToutesErreurs()" style="display: none; background: rgba(245, 158, 11, 0.2); border: 1px solid rgba(245, 158, 11, 0.5); color: #fbbf24; font-weight: 700;">
+                🔄 Relancer erreurs (<span id="count-errors-btn">0</span>)
+            </button>
+            <button class="btn btn-prep-amont" id="btn-open-prep-modal" data-action="ouvrirModalePrepaAmont" title="Préparer la journée en amont : aspirer l'agenda MadeForMed/CareSquad, pré-charger les contextes WEDA et créer les sessions Heidi à l'avance">
+                ☀️ Prépa Journée (<span id="count-prep-amont">0</span>)
+            </button>
+            <button class="btn btn-debrief-ia" id="btn-open-pros-debrief" data-inline-click="switchCockpitZone('pros-obs')" title="Débriefing Équipe unifié (toutes les observations Heidi & Flash filtrables par praticien)">
+                👥 Débrief Équipe
+            </button>
+            <a href="http://localhost:8000/musk" target="_blank" rel="noopener" class="btn btn-secondary" title="Ouvrir le tableau partagé des courriers Musk sur Brice (/musk)" style="text-decoration:none;background:rgba(14,165,233,0.18);border:1px solid rgba(56,189,248,0.45);color:#7dd3fc;">
+                📰 Tableau Musk
+            </a>
+            <button class="btn btn-primary" id="btn-run-all" data-inline-click="lancerRangementWeda()">
+                ▶️ Lancer le Rangement (0)
+            </button>
+        </div>
+    </header>
+
+    <nav class="cockpit-zones-nav" id="cockpit-zones-nav">
+        <button class="zone-tab-btn active" data-zone="main" id="tab-zone-main">📋 File principale <span class="zone-tab-count" id="zone-count-main">0</span></button>
+        <button class="zone-tab-btn" data-zone="local-imports" id="tab-zone-local-imports">🧪 Bio, Courriers &amp; CR Réunions <span class="zone-tab-count" id="zone-count-local">0</span></button>
+        <button class="zone-tab-btn" data-zone="pros-obs" id="tab-zone-pros-obs">👥 Observations Tous Pros <span class="zone-tab-count" id="zone-count-pros">0</span></button>
+        <button class="zone-tab-btn" data-zone="reunion-prep" id="tab-zone-reunion-prep">🤝 Préparation Réunion (DJ / RCP / SASPAS) <span class="zone-tab-count" id="zone-count-reunion">0</span></button>
+        <button class="zone-tab-btn" data-zone="prepared-docs" id="tab-zone-prepared-docs">📄 Documents Préparés (WEDA → Heidi) <span class="zone-tab-count" id="zone-count-docs">0</span></button>
+    </nav>
+    <div id="cockpit-batch-warning-banner" class="cockpit-batch-banner">
+        <span id="cockpit-batch-warning-text">⚠️ Rangement WEDA en cours : les nouveaux ajouts sont mis en file FIFO (pas de 2e onglet concurrent).</span>
+        <span style="font-size:11.5px;opacity:0.9;">Onglet travailleur unique actif</span>
+    </div>
+
+    <!-- =============================================================
+         ZONES SPÉCIFIQUES (BIO/COURRIERS/CR, PROS, RÉUNION, DOCS PRÉPARÉS)
+         ============================================================= -->
+    <section id="zone-panel-local-imports" class="cockpit-zone-panel">
+        <div class="zone-card">
+            <div class="zone-header-row">
+                <h2 style="margin:0;font-size:17px;">🧪 Imports Lectures Bio, Courriers &amp; CR Réunions <small style="opacity:0.7;">(Session locale)</small></h2>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <select id="filter-local-import-type" class="zone-input">
+                        <option value="ALL">Tous les types</option>
+                        <option value="BIO">Lectures Bio</option>
+                        <option value="COURRIER">Courriers</option>
+                        <option value="REUNION">CR Réunions</option>
+                    </select>
+                    <select id="filter-local-import-status" class="zone-input">
+                        <option value="ALL">Tous les statuts</option>
+                        <option value="pending">⏳ En attente</option>
+                        <option value="done">✅ Rangés</option>
+                        <option value="error">❌ Erreurs</option>
+                    </select>
+                    <select id="filter-local-hidden" class="zone-input">
+                        <option value="ACTIVE">Actifs (sans cachés)</option>
+                        <option value="ALL">Tout afficher</option>
+                        <option value="HIDDEN">🙈 Cachés uniquement</option>
+                    </select>
+                    <select id="filter-local-period" class="zone-input" title="Filtrer par période">
+                        <option value="ALL">Toutes dates</option>
+                        <option value="TODAY">Aujourd'hui</option>
+                        <option value="YESTERDAY">Hier</option>
+                        <option value="2D">2 jours</option>
+                        <option value="3D">3 jours</option>
+                        <option value="7D">7 jours</option>
+                        <option value="30D">30 jours</option>
+                    </select>
+                    <input type="date" id="filter-local-date" class="zone-input" title="Ajouter / basculer une date dans la sélection multijours">
+                    <select id="filter-local-sort" class="zone-input" title="Trier par date">
+                        <option value="desc">📅 Plus récents</option>
+                        <option value="asc">🕰️ Plus anciens</option>
+                    </select>
+                    <input type="text" id="filter-local-import-search" class="zone-input" placeholder="Rechercher patient ou texte...">
+                    <button type="button" class="btn btn-secondary" id="btn-local-toggle-sel">☑️ Tout / Aucun</button>
+                    <button type="button" class="btn btn-primary" id="btn-local-copy-selected">📋 Copier sélection</button>
+                    <button type="button" class="btn btn-secondary" id="btn-local-toggle-all-ctx">👁️ Tout déplier</button>
+                    <button class="btn btn-secondary" id="btn-refresh-local-imports">🔄 Actualiser</button>
+                </div>
+            </div>
+            <div id="local-multiday-bar" class="multiday-bar"></div>
+            <div id="list-local-imports"></div>
+        </div>
+    </section>
+
+    <section id="zone-panel-pros-obs" class="cockpit-zone-panel">
+        <div class="zone-card">
+            <div class="zone-header-row">
+                <h2 style="margin:0;font-size:17px;">👥 Observations de tous les pros — Débriefing Équipe <small id="pros-storage-mode" style="opacity:0.75;">(Réseau / repli local)</small></h2>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                    <select id="filter-pros-author" class="zone-input"><option value="ALL">Tous les pros</option></select>
+                    <select id="filter-pros-period" class="zone-input" title="Filtrer par période">
+                        <option value="TODAY">Aujourd'hui</option>
+                        <option value="YESTERDAY">Hier</option>
+                        <option value="2D">2 derniers jours</option>
+                        <option value="3D">3 derniers jours</option>
+                        <option value="7D">7 derniers jours</option>
+                        <option value="30D">30 derniers jours</option>
+                        <option value="ALL">Toutes dates</option>
+                    </select>
+                    <input type="date" id="filter-pros-date" class="zone-input" title="Ajouter / basculer une date dans la sélection multijours">
+                    <select id="filter-pros-sort" class="zone-input" title="Trier par date">
+                        <option value="desc">📅 Plus récents</option>
+                        <option value="asc">🕰️ Plus anciens</option>
+                    </select>
+                    <select id="filter-pros-hidden" class="zone-input">
+                        <option value="ACTIVE">Actifs (sans archivés)</option>
+                        <option value="ALL">Tout afficher</option>
+                        <option value="HIDDEN">📦 Archives</option>
+                    </select>
+                    <input type="text" id="filter-pros-search" class="zone-input" placeholder="Filtrer par patient, mot-clé...">
+                    <button type="button" class="btn btn-secondary" id="btn-pros-toggle-sel">☑️ Tout / Aucun</button>
+                    <button type="button" class="btn btn-secondary" id="btn-pros-archive-selected" title="Archiver les observations cochées">📦 Archiver cochés</button>
+                    <button type="button" class="btn btn-secondary" id="btn-pros-open-archives" title="Afficher la zone Archives des observations">📦 Archives <span id="pros-archive-count">0</span></button>
+                    <button type="button" class="btn btn-primary" id="btn-pros-restore-selected" style="display:none;" title="Restaurer les observations cochées">♻️ Restaurer cochés</button>
+                    <button type="button" class="btn btn-secondary" id="btn-pros-toggle-all-ctx">👁️ Tout déplier</button>
+                    <button type="button" class="btn btn-prep-amont" id="btn-pros-fetch-cs-weda" title="Interroger l'automate CareSquad pour cet interne sur les jours sélectionnés, comparer avec le partage Flash/Heidi et extraire automatiquement les dossiers manquants depuis WEDA">🤖 Récupérer RDV (CareSquad) &amp; compléter depuis WEDA</button>
+                    <button type="button" class="btn btn-primary" id="btn-pros-view-mode" title="Basculer entre Tableau de bord Débrief et vue Cartes">📊 Tableau Débrief</button>
+                    <button class="btn btn-primary" id="btn-copy-pros-obs">📋 Copier / Débriefer</button>
+                    <button class="btn btn-secondary" id="btn-refresh-pros-obs">🔄 Actualiser</button>
+                </div>
+            </div>
+            <div class="pros-debrief-toolbar">
+                <div class="pros-role-pills" id="pros-role-pills">
+                    <button type="button" class="pros-role-pill active" data-role="ALL">👥 Tous</button>
+                    <button type="button" class="pros-role-pill" data-role="Internes">🎓 Internes</button>
+                    <button type="button" class="pros-role-pill" data-role="DJ">🩺 DJ</button>
+                    <button type="button" class="pros-role-pill" data-role="Titulaires">👨‍⚕️ Titulaires</button>
+                    <button type="button" class="pros-role-pill" data-role="IPA">💉 IPA</button>
+                    <label style="display:inline-flex;align-items:center;gap:5px;margin-left:8px;font-size:12px;font-weight:700;cursor:pointer;color:#fbbf24;">
+                        <input type="checkbox" id="chk-pros-complex-only" style="accent-color:#f59e0b;"> 🔥 Complexes uniquement
+                    </label>
+                </div>
+                <div class="pros-week-nav">
+                    <button type="button" class="btn btn-secondary" id="btn-pros-week-prev" style="padding:4px 9px;font-size:11.5px;">◀ Semaine préc.</button>
+                    <span id="pros-week-label" style="font-size:12px;font-weight:700;padding:0 6px;">Semaine active</span>
+                    <button type="button" class="btn btn-secondary" id="btn-pros-week-curr" style="padding:4px 9px;font-size:11.5px;">📅 Cette semaine</button>
+                    <button type="button" class="btn btn-secondary" id="btn-pros-week-next" style="padding:4px 9px;font-size:11.5px;">Semaine suiv. ▶</button>
+                </div>
+            </div>
+            <div id="pros-multiday-bar" class="multiday-bar"></div>
+            <div id="pros-debrief-auto-banner" style="display:none;margin-bottom:10px;padding:10px 14px;border-radius:10px;background:rgba(15,23,42,0.92);border:1.5px solid #f59e0b;color:#f8fafc;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                <span id="pros-debrief-auto-text" style="font-size:12.5px;font-weight:600;">⏳ Préparation proactive en cours...</span>
+                <button type="button" class="btn btn-danger" id="btn-pros-debrief-auto-stop" style="padding:5px 12px;font-size:12px;font-weight:800;">🛑 STOP</button>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+                <input type="text" id="new-pros-author" class="zone-input" list="datalist-praticiens-equipe" placeholder="Pro (ex: Dr [NOM] Hadrien, JURDIC Coline...)" style="width:200px;">
+                <input type="text" id="new-pros-patient" class="zone-input" placeholder="Patient (NOM Prénom)" style="width:200px;">
+                <input type="text" id="new-pros-text" class="zone-input" placeholder="Observation..." style="flex:1;min-width:220px;">
+                <button class="btn btn-primary" id="btn-add-pros-obs">➕ Ajouter</button>
+            </div>
+            <div id="list-pros-obs"></div>
+        </div>
+    </section>
+
+    <section id="zone-panel-reunion-prep" class="cockpit-zone-panel">
+        <div class="zone-header-row" style="margin-bottom:14px;">
+            <h2 style="margin:0;font-size:18px;">🤝 Préparation de Réunion <small id="reunion-storage-mode" style="opacity:0.75;">(Réseau / repli local)</small></h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <select id="filter-reunion-view" class="zone-input">
+                    <option value="ALL">Toutes les zones (DJ / RCP / SASPAS)</option>
+                    <option value="DJ">📌 Zone DJ uniquement</option>
+                    <option value="RCP">👥 Zone RCP uniquement</option>
+                    <option value="SASPAS">🎓 Zone SASPAS Coline uniquement</option>
+                </select>
+                <select id="filter-reunion-status" class="zone-input">
+                    <option value="a_voir">⏳ À voir</option>
+                    <option value="ALL">Tous les statuts</option>
+                    <option value="vu">✅ Déjà vus</option>
+                    <option value="corbeille">🗑️ Corbeille</option>
+                </select>
+                <select id="filter-reunion-period" class="zone-input" title="Filtrer par période">
+                    <option value="ALL">Toutes dates</option>
+                    <option value="TODAY">Aujourd'hui</option>
+                    <option value="YESTERDAY">Hier</option>
+                    <option value="2D">2 jours</option>
+                    <option value="3D">3 jours</option>
+                    <option value="7D">7 jours</option>
+                    <option value="30D">30 jours</option>
+                </select>
+                <input type="date" id="filter-reunion-date" class="zone-input" title="Ajouter / basculer une date dans la sélection multijours">
+                <select id="filter-reunion-sort" class="zone-input" title="Trier par date">
+                    <option value="desc">📅 Plus récents</option>
+                    <option value="asc">🕰️ Plus anciens</option>
+                </select>
+                <input type="text" id="filter-reunion-search" class="zone-input" placeholder="Filtrer patient, note, auteur...">
+                <button type="button" class="btn btn-secondary" id="btn-reunion-archive-selected" title="Archiver tous les dossiers cochés vers la corbeille">📦 Archiver cochés</button>
+                <button type="button" class="btn btn-secondary" id="btn-reunion-clear-done">🧹 Archiver les vus</button>
+                <button type="button" class="btn btn-secondary" id="btn-reunion-open-trash" title="Ouvrir la corbeille pour récupérer un dossier">🗑️ Corbeille <span id="reunion-trash-count">0</span></button>
+                <button type="button" class="btn btn-primary" id="btn-reunion-restore-batch" style="display:none;">♻️ Restaurer cochés</button>
+                <button type="button" class="btn btn-danger" id="btn-reunion-empty-trash" style="display:none;">🔥 Vider la corbeille</button>
+                <button class="btn btn-secondary" id="btn-refresh-reunion-prep">🔄 Actualiser</button>
+            </div>
+        </div>
+        <div id="reunion-multiday-bar" class="multiday-bar"></div>
+        <div class="zone-grid-3" id="reunion-zones-grid">
+            <!-- Zone DJ -->
+            <div class="zone-card" id="reunion-col-DJ">
+                <div class="zone-header-row">
+                    <h3 style="margin:0;font-size:15px;">📌 Zone DJ <span id="badge-copied-DJ" class="badge-copied" style="display:none;"></span></h3>
+                    <div style="display:flex;gap:4px;">
+                        <button type="button" class="btn btn-secondary" id="btn-toggle-sel-DJ" title="Tout cocher / décocher" style="padding:5px 8px;font-size:12px;">☑️</button>
+                        <button type="button" class="btn btn-secondary" id="btn-archive-sel-DJ" title="Archiver les dossiers cochés de cette zone" style="padding:5px 8px;font-size:12px;">📦</button>
+                        <button class="btn btn-primary" id="btn-copy-all-DJ" style="padding:5px 10px;font-size:12px;">📋 Copier en une fois</button>
+                        <button class="btn btn-secondary" id="btn-reset-copied-DJ" title="Réinitialiser le badge copié" style="padding:5px 8px;font-size:12px;">↺</button>
+                    </div>
+                </div>
+                <div style="display:flex;gap:6px;margin-bottom:10px;">
+                    <input type="text" id="add-dj-patient" class="zone-input" placeholder="Patient..." style="width:125px;">
+                    <input type="text" id="add-dj-note" class="zone-input" placeholder="Observation / dossier DJ..." style="flex:1;">
+                    <button class="btn btn-secondary" id="btn-add-dj" style="padding:5px 10px;">➕</button>
+                </div>
+                <div id="list-reunion-DJ"></div>
+            </div>
+
+            <!-- Zone RCP -->
+            <div class="zone-card" id="reunion-col-RCP">
+                <div class="zone-header-row">
+                    <h3 style="margin:0;font-size:15px;">👥 Réunion d'équipe (RCP) <span id="badge-copied-RCP" class="badge-copied" style="display:none;"></span></h3>
+                    <div style="display:flex;gap:4px;">
+                        <button type="button" class="btn btn-secondary" id="btn-toggle-sel-RCP" title="Tout cocher / décocher" style="padding:5px 8px;font-size:12px;">☑️</button>
+                        <button type="button" class="btn btn-secondary" id="btn-archive-sel-RCP" title="Archiver les dossiers cochés de cette zone" style="padding:5px 8px;font-size:12px;">📦</button>
+                        <button class="btn btn-primary" id="btn-copy-all-RCP" style="padding:5px 10px;font-size:12px;">📋 Copier en une fois</button>
+                        <button class="btn btn-secondary" id="btn-reset-copied-RCP" title="Réinitialiser le badge copié" style="padding:5px 8px;font-size:12px;">↺</button>
+                    </div>
+                </div>
+                <div style="display:flex;gap:6px;margin-bottom:10px;">
+                    <input type="text" id="add-rcp-patient" class="zone-input" placeholder="Patient..." style="width:125px;">
+                    <input type="text" id="add-rcp-note" class="zone-input" placeholder="Sujet / dossier RCP..." style="flex:1;">
+                    <button class="btn btn-secondary" id="btn-add-rcp" style="padding:5px 10px;">➕</button>
+                </div>
+                <div id="list-reunion-RCP"></div>
+            </div>
+
+            <!-- Zone SASPAS Coline -->
+            <div class="zone-card" id="reunion-col-SASPAS">
+                <div class="zone-header-row">
+                    <h3 style="margin:0;font-size:15px;">🎓 Zone interne SASPAS (Coline) <span id="badge-copied-SASPAS" class="badge-copied" style="display:none;"></span></h3>
+                    <div style="display:flex;gap:4px;">
+                        <button type="button" class="btn btn-secondary" id="btn-toggle-sel-SASPAS" title="Tout cocher / décocher" style="padding:5px 8px;font-size:12px;">☑️</button>
+                        <button type="button" class="btn btn-secondary" id="btn-archive-sel-SASPAS" title="Archiver les dossiers cochés de cette zone" style="padding:5px 8px;font-size:12px;">📦</button>
+                        <button class="btn btn-primary" id="btn-copy-all-SASPAS" style="padding:5px 10px;font-size:12px;">📋 Copier en une fois</button>
+                        <button class="btn btn-secondary" id="btn-reset-copied-SASPAS" title="Réinitialiser le badge copié" style="padding:5px 8px;font-size:12px;">↺</button>
+                    </div>
+                </div>
+                <div style="display:flex;gap:6px;margin-bottom:10px;">
+                    <input type="text" id="add-saspas-patient" class="zone-input" placeholder="Patient..." style="width:125px;">
+                    <input type="text" id="add-saspas-note" class="zone-input" placeholder="Observation SASPAS Coline..." style="flex:1;">
+                    <button class="btn btn-secondary" id="btn-add-saspas" style="padding:5px 10px;">➕</button>
+                </div>
+                <div id="list-reunion-SASPAS"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="zone-panel-prepared-docs" class="cockpit-zone-panel">
+        <div class="zone-card">
+            <div class="zone-header-row">
+                <h2 style="margin:0;font-size:17px;">📄 Documents Préparés (WEDA → Heidi) <small id="prepared-docs-mode" style="opacity:0.75;"></small></h2>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                    <select id="filter-docs-period" class="zone-input" title="Filtrer par période">
+                        <option value="ALL">Toutes dates</option>
+                        <option value="TODAY">Aujourd'hui</option>
+                        <option value="YESTERDAY">Hier</option>
+                        <option value="7D">7 jours</option>
+                        <option value="30D">30 jours</option>
+                    </select>
+                    <input type="date" id="filter-docs-date" class="zone-input" title="Filtrer par date précise">
+                    <select id="filter-docs-sort" class="zone-input" title="Trier par date">
+                        <option value="desc">📅 Plus récents</option>
+                        <option value="asc">🕰️ Plus anciens</option>
+                    </select>
+                    <input type="text" id="filter-docs-search" class="zone-input" placeholder="Rechercher patient, type...">
+                    <button type="button" class="btn btn-secondary" id="btn-docs-toggle-sel">☑️ Tout / Aucun</button>
+                    <button class="btn btn-primary" id="btn-launch-series-docs">▶️ Envoyer en série (1 par 1)</button>
+                    <button class="btn btn-secondary" id="btn-refresh-prepared-docs">🔄 Actualiser</button>
+                </div>
+            </div>
+            <div id="prepared-docs-series-status" style="font-size:12.5px;margin-bottom:10px;opacity:0.85;"></div>
+            <div id="list-prepared-docs"></div>
+        </div>
+    </section>
+
+    <datalist id="datalist-praticiens-equipe">
+        <option value="Dr [NOM] Hadrien"></option>
+        <option value="Dr HENRY Eva"></option>
+        <option value="JURDIC Coline"></option>
+        <option value="Ines DEHBI"></option>
+        <option value="Ombeline RAGUET"></option>
+        <option value="Lou SILVENTE"></option>
+        <option value="Docteur Junior"></option>
+        <option value="DOS REIS Davide"></option>
+    </datalist>
+
+    <!-- =============================================================
+         CORPS : LISTE GAUCHE ET ESPACE DE TRAVAIL DROIT
+         ============================================================= -->
+    <div class="layout">
+        <!-- SIDEBAR GAUCHE -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="search-box-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" class="search-input" id="search-box" placeholder="Rechercher par nom, prénom ou mot-clé..." data-inline-input="filtrerListe()">
+                    <button class="search-clear" id="search-clear-btn" data-inline-click="clearSearch()">✕</button>
+                </div>
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all" data-inline-click="setFiltre('all', this)">
+                        Tous <span class="filter-count" id="count-all">0</span>
+                    </button>
+                    <button class="filter-tab" data-filter="heidi" data-inline-click="setFiltre('heidi', this)">
+                        🎙️ Heidi <span class="filter-count" id="count-heidi">0</span>
+                    </button>
+                    <button class="filter-tab" data-filter="bio" data-inline-click="setFiltre('bio', this)">
+                        🧬 Bio <span class="filter-count" id="count-bio">0</span>
+                    </button>
+                    <button class="filter-tab" data-filter="courrier" data-inline-click="setFiltre('courrier', this)">
+                        📄 Courriers <span class="filter-count" id="count-courrier">0</span>
+                    </button>
+                    <button class="filter-tab" data-filter="dmp" data-inline-click="setFiltre('dmp', this)" title="Synthèses patient à envoyer en Courrier DMP (modèle 7)">
+                        📤 DMP <span class="filter-count" id="count-dmp">0</span>
+                    </button>
+                    <button class="filter-tab" data-filter="debrief" data-inline-click="setFiltre('debrief', this)" title="Observations Flash prêtes pour le débrief du soir (hors rangement WEDA)">
+                        🌙 Débrief Soir <span class="filter-count" id="count-debrief">0</span>
+                    </button>
+                </div>
+                <div class="status-filter-tabs">
+                    <button class="status-filter-tab active" data-status="undone" data-inline-click="setFiltreStatut('undone', this)">
+                        ⏳ À ranger <span class="filter-count" id="count-st-undone">0</span>
+                    </button>
+                    <button class="status-filter-tab" data-status="done" data-inline-click="setFiltreStatut('done', this)">
+                        ✅ Déjà rangés <span class="filter-count" id="count-st-done">0</span>
+                    </button>
+                    <button class="status-filter-tab" data-status="error" data-inline-click="setFiltreStatut('error', this)">
+                        ❌ Erreurs <span class="filter-count" id="count-st-error">0</span>
+                    </button>
+                    <button class="status-filter-tab" data-status="pending" data-inline-click="setFiltreStatut('pending', this)">
+                        ⌛ En attente <span class="filter-count" id="count-st-pending">0</span>
+                    </button>
+                    <button class="status-filter-tab" data-status="all" data-inline-click="setFiltreStatut('all', this)">
+                        📋 Tout <span class="filter-count" id="count-st-all">0</span>
+                    </button>
+                </div>
+                <div class="praticien-select-wrapper" style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                    <span class="praticien-select-label">👨‍⚕️ Praticien :</span>
+                    <select id="select-praticien" class="select-praticien-filtre" style="flex:1; min-width:125px;" data-inline-change="changerFiltrePraticien(this.value)">
+                        <option value="all">Tous les praticiens</option>
+                    </select>
+                    <select id="select-tri-date" class="select-praticien-filtre" style="width:auto;" title="Trier les entrées par date" data-inline-change="changerTriDate(this.value)">
+                        <option value="desc">📅 Plus récents</option>
+                        <option value="asc">🕰️ Plus anciens</option>
+                    </select>
+                    <input type="date" id="filter-main-date" class="select-praticien-filtre" style="width:auto;" title="Ajouter / basculer une date (sélection multijours)">
+                    <button type="button" id="btn-main-date-clear" class="btn-sidebar-action" style="display:none;padding:3px 7px;" title="Effacer le filtre date">✕</button>
+                </div>
+                <div id="main-multiday-bar" class="sidebar-multiday-bar"></div>
+                <div class="selection-toolbar">
+                    <label class="select-all-label" title="Tout cocher / tout décocher dans cette vue">
+                        <input type="checkbox" id="chk-select-all" data-inline-change="toggleSelectAllVisible(this.checked)">
+                        <span id="label-select-all">Tout cocher</span>
+                    </label>
+                    <div class="selection-toolbar-actions">
+                        <button class="btn-sidebar-action" id="btn-sidebar-sel-non-ranges" data-inline-click="selectionnerNonRanges()" title="Cocher uniquement les dossiers non rangés (en attente / erreur)">
+                            ⏳ Non rangés
+                        </button>
+                        <button class="btn-sidebar-action" id="btn-sidebar-del-sel" data-inline-click="supprimerSelection()" title="Supprimer les dossiers cochés" disabled>
+                            🗑️ Suppr. sélection (<span id="sidebar-sel-count">0</span>)
+                        </button>
+                        <button class="btn-sidebar-action btn-sidebar-action-danger" id="btn-sidebar-del-all" data-inline-click="supprimerTout()" title="Vider complètement la file d'attente">
+                            💥 Tout vider
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="queue-list" id="queue-container">
+                <!-- Rendu dynamique des cartes -->
+            </div>
+        </aside>
+
+        <!-- ZONE CENTRALE : DÉTAIL ET LECTURE CONFORTABLE -->
+        <main class="detail-view" id="detail-container">
+            <div class="empty-state">
+                <div class="empty-icon">📂</div>
+                <h3>Sélectionnez une observation</h3>
+                <p>Cliquez sur un dossier patient dans la colonne de gauche pour afficher son compte rendu médical détaillé, modifier ses identités ou lancer son rangement séquentiel.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- CONTENEUR DES TOASTS -->
+    <div id="toast-container"></div>
+
+            <script src="cockpit_app.js"></script>
+</body>
+</html>
